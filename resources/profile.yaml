@@ -1,0 +1,68 @@
+# bio: Hi there, I'm **James Hertz G. Furtado**, currently working as an AI Researcher at NOVA FCT. I like typing, reading books, and working on interesting problems. My interests span Generative AI, Distributed Systems, Computer Architecture, and Compiler's Design.
+bio: Hi there, I'm **James Hertz G. Furtado**, currently working as an AI Researcher at [NOVA FCT](https://www.fct.unl.pt/). I like typing, reading books, and working on interesting problems. My interests span Generative AI, Distributed Systems, Computer Architecture, and Compiler's Design.
+
+search_meta:
+  author: James Hertz
+  description: James Hertz - AI Researcher. Checkout how I went from contributing to IPFS to working in my University's AI Lab.
+  keywords: IPFS, AMALIA, Amazon Nova AI Challenge, James Hertz
+  robots: index, follow
+
+media:
+  github: https://github.com/JamesHertz
+  linkedin: https://www.linkedin.com/in/james-hertz-03b2a4206/
+
+career:
+  - position: AI Researcher
+    institution: NOVA FCT
+    duration: 2025-08
+    description: Took part in the [AMALIA](https://amaliallm.pt) project and the prestigious [Amazon Nova AI Challenge](https://www.amazon.science/nova-ai-challenge/amazon-nova-ai-challenge-returns-with-nova-forge-access-for-competing-teams) competition as a member of team BlueTWIZ.
+    # description: Took part in the AMALIA project (first sovereign European Portuguese LLM) and the prestigious Amazon Nova AI Challenge competition as a member of team BlueTWIZ.
+    tags:
+      - AWS S3
+      - AWS Lambda
+      - AWS Bedrock
+      - SSH
+      - Python
+    meta:
+      AWS Services: EC2 • S3 • Lambda • CodeBuild • Bedrock
+      Other Technologies: LLM-Harness • vLLM • Python • SSH
+
+  - position: Teaching Assistant
+    institution: NOVA FCT
+    duration: [ 2023-09, 2025-02 ]
+    description: Delivered practical lectures to two classes of 30 students each for introductory programming courses, covering Java and Python.
+    tags:
+      - Java
+      - Python
+
+  - position: Research Intern in Distibuted System
+    institution: NOVA LINCS # TODO: add links
+    duration: [ 2023-07, 2024-02 ]
+    description: Implemented and evaluated a new Distributed Hash Table (DHT) design for the InterPlanetary File System (IPFS). The evaluation consisted of 600 containerized IPFS nodes interacting with each other as a peer-to-peer network, orchestrated across 10 machines with Docker Swarm.
+    tags:
+      - Golang
+      - Docker
+      - Docker Swarm
+      - Bash
+      - Python
+    meta:
+      Technologies: Web3 • Docker Swarm • Golang • Bash • Python
+
+education:
+  - position: Msc in Computer Science
+    institution: NOVA FCT
+    duration: 2023-09
+    description: Specialization in Distributed and Parallel Systems. Coursework already completed. Currently working on master thesis. 
+    meta:
+      Specialization: Distributed and Parallel Systems
+
+  - position: DARE 2024
+    institution: Technische Universität Darmstadt
+    duration: [2024-09, 2024-09]
+    description: Took part in [DARE 2024](https://dare-summer.github.io/), the second ACM Europe Summer School on Distributed and Replicated Environments, held in Darmstadt, Germany. A week of talks and discussions on mixed-consistency systems, replicated data types, verification, and Byzantine fault tolerance.
+
+  - position: Bsc in Computer Science
+    institution: NOVA FCT
+    duration: [2020-09, 2023-07]
+    description: Beyond coursework, got involved in Distributed Systems research.
+

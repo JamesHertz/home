@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="icon" type="image/png" sizes="32x32" href="favicon.ico">
+		<title>Jh's Webpage</title>
+		<style>
+
+			html, body {
+				overscroll-behavior-y: none;
+				scrollbar-color: white;
+			}
+
+			body {
+				background-image: linear-gradient(-225deg, #473B7B 0%, #3584A7 51%, #30D2BE 100%);
+				background-attachment: fixed;
+				background-repeat: no-repeat;
+
+				font-family: monospace;
+				font-size: 1.2rem;
+				color: white;
+
+				/* padding: 5px; */
+				/* height: 80vh; */
+				/**/
+				/* display: flex; */
+				/* place-content: center; */
+				/* flex-wrap: wrap; */
+
+
+				--pad: max(0px, calc((100vw - 800px) / 2));
+				padding-left: var(--pad);
+				padding-right: var(--pad);
+				/* padding-right: max(0px, calc(100vw - 800px)); */
+			}
+
+			.logo {
+				height: 150px;
+				user-select: none;
+			}
+
+
+			/* START education entries */
+			:root {
+				--ee-border-radius: 10px;
+			}
+
+
+			.education {
+				display: grid;
+				grid-template-columns: 1fr auto;
+				row-gap: 1rem;
+				max-width: 40em;
+			}
+
+			.e-entry {
+				display: grid;
+				/* grid-template-columns: 1fr auto; */
+				grid-template-columns: subgrid;
+				grid-column: 1 / -1;
+
+				gap: 10px;
+
+				padding: 0.5em;
+				border: 1px solid white;
+				border-radius: calc( 1.5 * var(--ee-border-radius));
+				align-items: center;
+			}
+
+			.e-entry > :nth-child(1) {
+				grid-column: 1;
+			}
+
+			.e-entry > :nth-child(2) {
+				grid-column: 2;
+				justify-self: end;
+				text-align: center;
+				border: 2px solid white;
+				border-radius: var(--ee-border-radius);
+				font-weight: 600;
+				user-select: none;
+
+				background: white;
+				color: hsl(184, 55%, 45%);
+
+				&:hover {
+					color: white;
+					background: transparent;
+				}
+			}
+
+			.e-entry > :nth-child(3) {
+				grid-column: 1 / -1;
+			}
+
+			.e-entry > *  {
+				font-size: 1em;
+				margin: 0;
+				padding: 0.35em;
+			}
+
+			.education .specialization > p {
+				margin:  0;
+				padding: 0;
+				border:  0;
+			}
+
+			/* END education entries */
+
+			/* START profile */
+			.profile h2 {
+				margin: 0.5em 0 0.5em 0;
+				font-size: 1.5rem;
+			}
+
+			header > .small-description {
+				text-align: justify;
+				hyphens: auto;
+				font-size: 1rem;
+			}
+
+			/* END profile */
+
+
+
+			/* START career */
+			.timeline {
+				display: flex;
+				flex-direction: row;
+				gap: 20px;
+			}
+
+			.timeline-bar {
+				background: white;
+				width: 0.25ch;
+				/* height: 3.5em; */
+				/* min-height: 2em; */
+				border-radius: 0.3ch;
+				margin-left: 5%;
+			}
+
+			.timeline-positions > div::before {
+				content: "";
+				display: inline-block;
+				position: absolute;
+				height: 10px;
+				width: 10px;
+				background: white;
+				border-radius: 5px;
+				translate: -26px 5px;
+			}
+
+			.timeline-bar       { flex: 0 0 auto; }  /* takes only what it needs */
+			.timeline-positions { flex: 1 1 auto; }  /* fills the re*/
+
+			.tp-dashboard { 
+				margin-top: 1%;
+			}
+			.tp-meta > * { 
+				display: block; 
+				font-size: 0.6em;
+			}
+
+			.tp-description {
+				font-size: 0.7em;
+			}
+			.tp-meta { 
+				margin-left: 1%;
+			}
+
+			.tp-position + .tp-position{ 
+				margin-top: 1%;
+			}
+
+			.tp-meta > :first-child { font-weight: bold; }
+			.tp-meta, .tp-description { display: inline-block; vertical-align: top; } 
+				
+
+			.tp-meta        { width: 24%; }
+			.tp-description { width: 70%; }/* font-style: italic; } */
+
+			.tp-meta, .tp-name { user-select: none; }
+
+
+			.tp-description p {
+				margin: 0;
+			}
+
+			.tp-description > :not(p) + p {
+				margin-top: 1%; 
+			}
+
+
+
+			/* :not(p) + .tp-description > p { */
+			/* 	margin-top: 2%; */
+			/* } */
+
+			/* END career */
+			.p-footer {
+				margin: 5%;
+				font-size: 0.8rem;
+				text-align: center;
+			}
+
+			.p-footer > div {
+				border-top: 1px solid white;
+				padding: 5px;
+			}
+
+			.linkedin::before {
+				background-image: url('/logos/linkedin.svg');
+			}
+			.github::before {
+				background-image: url('/logos/github.svg');
+			}
+
+
+			.linkedin::before, .github::before {
+				display: inline-block;
+				background-repeat: no-repeat;
+				background-size: contain;
+				background-position: center;
+				content: '';
+				width: 20px;
+				height: 20px;
+				user-select: none;
+			}
+		</style>
+
+		<script src = 'js/utils.js'></script>
+	</head>
+
+	<body>
+
+		<header>
+			<div>
+				<svg class="logo" viewBox="0 0 270 270" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com">
+				  <circle style="fill: #2596be; stroke: none;" cx="135" cy="135" r="135"></circle>
+				  <!-- <ellipse style="fill: #2596be; stroke: none;" cx="135" cy="135" rx="132.811" ry="132.811"></ellipse> -->
+				  <text style="white-space: pre; fill: white; font-family: Arial, sans-serif; font-size: 28px;" x="165.743" y="312.854" transform="matrix(7.616509, 0, 0, 9.134413, -1240.006226, -2634.161377)">Jh</text>
+				</svg>
+
+				<a class='linkedin' href="/"></a>
+				<a class='github' href="/"></a>
+			</div>
+
+			<p class="small-description">
+			Hi there, I am <i>James Hertz</i>, an AI Researcher @ NOVA FCT. I like typing, reading books and working on intersting problems. My interest spans from <i> Distributed Systems</i>, to <i>Computer Architecture</i> and <i>Compilers Design</i>.
+			</p>
+		</header>
+
+		<script src = 'js/render.js' defer> </script>
+		<main class = 'profile'> 
+
+			<section class='career'>
+				<h2> Articles </h2>
+				Check out some of my wrintings ... TODO
+			</section>
+			<section class='career'>
+				<h2> Career</h2>
+				<div class ='timeline'>
+					<div class='timeline-bar'>
+					</div>
+
+					<div class="timeline-positions">
+
+<!---
+	Title
+	Institution
+	Timeline
+	Description
+--->
+						<style>
+						</style>
+						<div> 
+							<div class='tp-name'> QA Engineer </div>
+							<div class='tp-dashboard'>
+								<div class='tp-meta'>
+									<span> Nokia </span>
+									<span> 
+										<time datetime='2026-11'> Nov 2026</time> - <b>now</b>
+									</span>
+								</div>
+								<div class='tp-description'>
+									Delivered practical lectures to two classes of 30 students each in an introductory programming course, covering Java and Python.
+									<br/>
+									<br/>
+
+									<style>
+										:root {
+											--tt-color: #43c13e;
+										}
+										.tt {
+											--t-color: attr(data-color type(<color>), var(--tt-color));
+											display: inline-block;
+											border: 0.25px solid var(--t-color);
+											/* border: 2px solid #3584A7; */
+											border-radius: 0.3rem;
+											padding: 0.3rem;
+											background: rgb(from var(--t-color) r g b / 0.3);
+											color: var(--t-color);
+											font-weight: bold;
+											margin-bottom: 1ch;
+											width: max-content;
+										}
+
+
+										.tt + .tt { margin-left: 1ch; }
+										.tt-icon { color: black; font-weight: 1200; }
+
+										#items {
+											display: inline-block;	
+											text-justify: center;
+										}
+									</style>
+
+									<script defer>
+										window.addEventListener('load', () => {
+											const items = document.querySelector('#items');
+											console.log(items)
+											const tech = [
+												"Web3" , "Docker" , "Docker Swarm" , "Bash" , "Python"
+											];
+
+											for(let t of tech){
+												const elm = document.createElement('span');
+												elm.textContent = t;
+												elm.classList.add('tt');
+
+												if(t === 'Python') {
+													elm.setAttribute('data-color', '#5f32cd');
+												}
+
+												if(t.startsWith('Docker')) {
+													elm.setAttribute('data-color', '#11c2ee');
+												}
+
+												if(t === 'Bash') {
+													elm.setAttribute('data-color', '#22dda5');
+												}
+
+												items.appendChild(elm);
+											}
+										})
+									</script>
+
+									<div id="items">
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div> AI Researcher </div>
+
+						<div> 
+							Teaching Assistant <br/>
+							<div style = "display: inline-block; margin: 0; margin-left: 1%; font-size: 0.6em; width: 24%"> 
+								<span style="display: block; font-weight: bold"> Nova FCT</span>
+								<span style="display: block"> Sept 2023 - Feb 2025</span>
+							</div>
+							<span style="display: inline-block; font-size: 0.7em; margin: 0; width: 70%; font-style: italic"> 
+								Delivered practical lectures to two classes of 30 students each in an introductory programming course, covering Java and Python.
+							</span>
+						</div>
+						<div> 
+							Distributed System Research Intern <br/>
+							<div style = "display: inline-block; margin: 0; margin-left: 1%; font-size: 0.6em; width: 24%"> 
+								<span style="display: block; font-weight: bold"> Nova LINCS</span>
+								<span style="display: block"> July 2023 - Feb 2024</span>
+							</div>
+							<span style="display: inline-block; font-size: 0.7em; margin: 0; width: 70%; font-style: italic"> 
+								Implemented and evaluated a new Distributed Hash Table (DHT) design on InterPlanetary File System (IPFS). The evaluation consisted of 600 IPFS nodes interacting with each other across 10 powerful machines through Docker Swarm.
+
+							</span>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- <section class='education'> -->
+			<!-- 	<h2> Education </h2> -->
+			<!-- </section> -->
+			<section class='education-v2'>
+				<h2> Education </h2>
+			</section>
+
+		</main>
+
+		<footer class='p-footer'>
+			<div>
+			© 2026 James Furtado. All Rights Reserved.
+			</div>
+		</footer>
+
+	</body>
+</html>

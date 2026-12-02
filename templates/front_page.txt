@@ -1,0 +1,113 @@
+{% macro render_date(time) %}
+	{% if time | is_now %}
+		<b>now </b>
+	{% else %}
+		<time datetime="{{ time }}">{{ time | format_time }}</time>
+	{% endif %}
+{% endmacro %}
+
+{% macro render_tags(tags) %}
+	{% if let Some(tags) = tags %}
+	<div class='home-tags'> 
+		{% for tag in tags %}
+		<span class='tag' data-tag='{{ tag | lower }}'> {{tag}} </span>
+		{% endfor %}
+	</div>
+	{% endif %}
+{% endmacro %}
+
+{% macro render_timeline(positions) %}
+<div class='timeline'>
+	<div class='timeline-bar'> </div>
+	<div class='timeline-positions'> 
+	{% for entry in positions %}
+	<div class='tp-position'>
+		<div class='tp-name'> {{ entry.position }} </div>
+		<div class='tp-dashboard'>
+			<div class='tp-meta'> 
+				<span> {{ entry.institution }} </span>
+				<span> 
+					{% match entry.duration %}
+						{% when Either::Left with (time) %}
+							{% call render_date(time) %}{% endcall %} - {% call render_date("now") %}{% endcall %}
+						{% when Either::Right with (duration) %}
+							{% if duration[0] == duration[1] %}
+								{% call render_date(duration[0]) %}{% endcall %}
+							{% else %}
+								{% call render_date(duration[0]) %}{% endcall %} - {% call render_date(duration[1]) %}{% endcall %}
+							{% endif %}
+					{% endmatch %}
+				</span>
+			</div>
+			<div class='tp-description'>
+				<span> {{ entry.description | render_markdown | safe }} </span>
+				{% call render_tags(&entry.tags) %} {% endcall %}
+			</div>
+		</div>
+	</div>
+	{% endfor %}
+	</div>
+</div>
+{% endmacro %}
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="icon" type="image/png" sizes="32x32" href="favicon.ico">
+		<title> James Hertz </title>
+		<link rel="stylesheet" href="/css/index.css">
+		<base target="_blank">
+		{% for (key, value) in search_meta.iter() %}
+		<meta name="{{key}}" content="{{value}}">
+		{% endfor %}
+	</head>
+	<body>
+		<header>
+			<div>
+				<svg class="logo" viewBox="0 0 270 270" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com">
+				  <circle style="fill: #2596be; stroke: none;" cx="135" cy="135" r="135"></circle>
+				  <!-- <ellipse style="fill: #2596be; stroke: none;" cx="135" cy="135" rx="132.811" ry="132.811"></ellipse> -->
+				  <text style="white-space: pre; fill: white; font-family: Arial, sans-serif; font-size: 28px;" x="165.743" y="312.854" transform="matrix(7.616509, 0, 0, 9.134413, -1240.006226, -2634.161377)">Jh</text>
+				</svg>
+
+				<a class='icons cv'  target='_blank' href="/assets/cv.pdf" title="Download my CV"></a>
+				<a class='icons github'   target='_blank' href="{{ media.github }}"></a>
+				<a class='icons linkedin' target='_blank' href="{{ media.linkedin }}"></a>
+			</div>
+			<div class="small-description">
+				{{ bio | render_markdown | safe }}
+			</div>
+		</header>
+
+		<!-- <select id='tag-select'></select> -->
+		<!-- <input type='color' id='picker'> -->
+		<!-- <script src='/js/picker.js' defer> </script> -->
+
+		<main class = 'profile'> 
+			<section>
+				<h2 style='margin-bottom: 0.2em;'>Articles</h2>
+				<span style="margin-left: 1%; font-size: 0.5em; font-style: italic">
+					Comming soon...
+				</span>
+			</section>
+
+			<section class='career'>
+				<h2>Career</h2>
+				{% call render_timeline(&career) %} {% endcall %}
+			</section>
+
+			<section class='education'>
+				<h2>Education</h2>
+				{% call render_timeline(&education) %} {% endcall %}
+			</section>
+		</main>
+
+		<footer class='p-footer'>
+			<div>
+			© 2026 James Hertz. All Rights Reserved.
+			</div>
+		</footer>
+	</body>
+
+</html>
