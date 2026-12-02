@@ -1,8 +1,8 @@
 use tokio::fs;
 use sqlx::sqlite::SqlitePoolOptions;
 
-static DB_BUILD_FILE      : &str = "sql/schema.db";
-static DB_SQL_SCRIPT_FILE : &str = "sql/schema.sql";
+static DB_BUILD_FILE      : &str = "resources/sql/schema.db";
+static DB_SQL_SCRIPT_FILE : &str = "resources/sql/schema.sql";
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -16,6 +16,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .await?;
 
     sqlx::raw_sql(&sql_commands).execute(&pool).await?;
-    println!("cargo::rustc-env=DATABASE_URL=sqlite:sql/schema.db");
+    println!("cargo::rustc-env=DATABASE_URL=sqlite:{DB_BUILD_FILE}");
     Ok(())
 }

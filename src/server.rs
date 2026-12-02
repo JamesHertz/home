@@ -7,7 +7,8 @@ use axum::{
     http::StatusCode, 
     response::{Html, IntoResponse, Redirect, Response}, 
     routing::{get, post},
-    extract::State
+    extract::State,
+    http::{header, HeaderValue},
 };
 
 use axum_extra::extract::{
@@ -16,8 +17,10 @@ use axum_extra::extract::{
 
 use tower_http::{
     services::ServeDir,
-    trace::TraceLayer
+    trace::TraceLayer,
+    set_header::SetResponseHeader,
 };
+
 
 use tokio::{
     net::TcpListener, fs
@@ -369,8 +372,18 @@ pub async fn run_server_with_cfg(cfg : ServerConfig) -> Result<()> {
     let router = Router::new()
         .route("/home/login", get(login_page))
         .route("/home", get(home))
+        .route("/profile", get(async || {
+            Html(crate::profile::render_profile())
+        }))
         .nest("/api/", api_endpoints)
-        .fallback_service(ServeDir::new("static/"))
+        .fallback_service(
+            SetResponseHeader::overriding(
+                ServeDir::new("static/"),
+                header::CACHE_CONTROL,
+                HeaderValue::from_static("no-store, no-cache, must-revalidate, proxy-revalidate"),
+            )
+        )
+        // .fallback_service(ServeDir::new("static/"))
         .layer(TraceLayer::new_for_http())
         .with_state(state);
 
