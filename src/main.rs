@@ -1,65 +1,51 @@
-/*
- TODO:
-    - Auth v1
-        - [x] store data on sqlite3
-        - [x] use argon2 for password generation and auth
-        - [x] have a in memory session manager
-    - Lading page
-        - [ ] make a good looking landing page
-        - [ ] implement a TODO app
-        - [ ] implement a file uploading app
-    - Properly organize your code
-        - [ ] do proper modules
-        - [ ] have a proper config file (.ini or .Yaml or ENV)
-        - [ ] Containrize your app and ship it
-    - Auth v2
-        - [ ] Look into axum custom auth solution
-        - [ ] enforce strong passwords
-        - [ ] add timeouts between failed (do some more research)
-            - per user?
-            - per IP?
-            - use cookies?
-        - [ ] have 2FA?
-*/
-
-use tracing_subscriber::EnvFilter;
-use clap::{
-    Parser, Subcommand
+use axum::{
+    Router,
+    routing::get,
+    response::Html
 };
 
-#[derive(Parser)]
-struct Cli {
-    #[command(subcommand)]
-    command : Option<Commands>
-}
+use maud::html;
 
-#[derive(Subcommand)]
-enum Commands {
-    /// Runs home server
-    Serve,
+use tokio::net::TcpListener;
+use tower_http::trace::TraceLayer;
+use tracing_subscriber::{EnvFilter, layer::SubscriberExt, util::SubscriberInitExt};
 
-    /// Creates and initializes the database
-    InitApp { admin_pwd : String, db_file : String }
+static HOME_VERSION : &str = env!("CARGO_PKG_VERSION");
+static DEFAULT_TRACE_FILTER : &str = "info,tower_http=debug";
+
+fn init_tracing() {
+    let filter = match std::env::var("RUST_LOG") {
+        Ok(spec) => EnvFilter::try_new(&spec).unwrap_or_else(|err| {
+            eprintln!("invalid RUST_LOG={spec:?}: {err}; using default");
+            EnvFilter::new(DEFAULT_TRACE_FILTER) }),
+        Err(_) => EnvFilter::new(DEFAULT_TRACE_FILTER),
+    };
+
+    tracing_subscriber::registry()
+        .with(filter)
+        .with(tracing_subscriber::fmt::layer())
+        .init();
 }
 
 #[tokio::main]
-async fn main() -> home::server::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    init_tracing();
 
-    let cli = Cli::parse();
-    tracing_subscriber::fmt()
-        .with_env_filter(
-            EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| "info".into())
-        )
-        .init();
+    let server_address = "localhost:8080";
+    let listener = TcpListener::bind(server_address).await?;
 
-    match cli.command.unwrap_or(Commands::Serve) {
-        Commands::Serve => home::run_server().await?,
-        Commands::InitApp { 
-            admin_pwd, db_file 
-        } => home::cli::init_app(&admin_pwd, &db_file).await?
-    }
+    let template = html!{
+        strong style="color: green" { "Welcome Home v" (HOME_VERSION) } 
+    };
+
+    let router = Router::new()
+        .route("/", get( async move || { 
+            Html(template.into_string())
+        }))
+        .layer(TraceLayer::new_for_http());
+
+    tracing::info!("Serving Home @ v{HOME_VERSION} at http://{server_address}");
+    axum::serve(listener, router).await?;
 
     Ok(())
 }
-
