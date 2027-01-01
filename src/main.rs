@@ -1,14 +1,15 @@
 use axum::{
     Router,
     routing::get,
-    response::Html
 };
-
-use maud::html;
 
 use tokio::net::TcpListener;
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::{EnvFilter, layer::SubscriberExt, util::SubscriberInitExt};
+
+mod ui;
+use ui::Profile;
+
 
 static HOME_VERSION : &str = env!("CARGO_PKG_VERSION");
 static DEFAULT_TRACE_FILTER : &str = "info,tower_http=debug";
@@ -27,24 +28,42 @@ fn init_tracing() {
         .init();
 }
 
+struct Config {
+    server_address : String,
+    profile_path : String,
+}
+
+impl Config {
+    pub fn build() -> Self {
+        Self {
+            server_address: "0.0.0.0:3000".to_string(),
+            profile_path: "resources/profile.yaml".to_string()
+        }
+    }
+}
+
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     init_tracing();
 
-    let server_address = "0.0.0.0:3000";
-    let listener = TcpListener::bind(server_address).await?;
+    let cfg = Config::build();
+    let listener = TcpListener::bind(&cfg.server_address).await?;
 
-    let template = html!{
-        strong style="color: green" { "Welcome Home v" (HOME_VERSION) } 
+    let profile : Profile = {
+        let data = tokio::fs::read_to_string(&cfg.profile_path)
+            .await
+            .expect("failed to read profile data");
+        noyalib::from_str(&data)?
     };
 
+    let home_page = ui::render_home_page(&profile);
     let router = Router::new()
         .route("/", get( async move || { 
-            Html(template.into_string())
+            home_page
         }))
         .layer(TraceLayer::new_for_http());
 
-    tracing::info!("Serving Home @ v{HOME_VERSION} at http://{server_address}");
+    tracing::info!("Serving Home @ v{HOME_VERSION} at http://{}", cfg.server_address);
     axum::serve(listener, router).await?;
 
     Ok(())

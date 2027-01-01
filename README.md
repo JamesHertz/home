@@ -7,8 +7,9 @@ I eventually realized that I am almost over collegue and I still need to build u
 *will be defined shortly*
 
 # Goals
-- [ ] Healthy testing bed
+- [ ] New home page
 - [ ] Login page
+- [ ] Healthy testing bed
 - [ ] TODO app
 - [ ] Storing files online
 - [ ] A library with my books

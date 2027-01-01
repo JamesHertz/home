@@ -45,10 +45,6 @@ header > .small-description {
 	text-decoration: underline;
 }
 
-.small-description a:hover, .profile a:hover {
-	text-decoration: none;
-}
-
 .tp-description > p {
 	background: rgb(from white r g b / 20%);
 	border-radius: 10px;
@@ -122,9 +118,6 @@ header > .small-description, .tp-description > span {
 .tp-meta        { width: 24%; }
 .tp-description { width: 70%; }
 
-/* .tp-meta, .tp-name { user-select: none; } */
-
-
 .tp-description p {
 	margin: 5px;
 }
@@ -148,14 +141,14 @@ header > .small-description, .tp-description > span {
 
 /* START logo */
 .icons.cv::before {
-	background-image: url('/img/cv.svg');
+	background-image: url('/static/img/cv.svg');
 }
 
 .linkedin::before {
-	background-image: url('/img/linkedin.svg');
+	background-image: url('/static/img/linkedin.svg');
 }
 .github::before {
-	background-image: url('/img/github.svg');
+	background-image: url('/static/img/github.svg');
 }
 
 .icons::before {
@@ -164,19 +157,19 @@ header > .small-description, .tp-description > span {
 	background-size: contain;
 	background-position: center;
 	content: '';
-	width: 20px;
-	height: 20px;
+	width: 30px;
+	height: 30px;
 	user-select: none;
+    margin: 10px;
 }
 
 .logo {
-	height: 150px;
+	height: 200px;
 	user-select: none;
 }
 
 /* END logo */
 
-/* @media (max-width: 450px){ */
 @media (max-width: 450px){
 	html, body {
 		font-size: 1.1rem;
@@ -207,13 +200,10 @@ header > .small-description, .tp-description > span {
 }
 
 .home-tags {
-	/* width: fit-content; */
-	/* text-align: center; */
 	padding: 0;
 }
 
 .home-tags > span {
-	/* --color: #184554; */
 	--color: white;
 
 	display: inline-block;
@@ -225,34 +215,9 @@ header > .small-description, .tp-description > span {
 	margin-bottom: 1ch;
 	width: max-content;
 	color: #1f3f67;
+    margin: 5px;
 }
 
 .tp-position + .tp-position {
 	margin-top: 2ch;
 }
-
-/* .home-tags > span[data-tag='java'] { */
-/* 	--color: #ffb01f; */
-/* } */
-/**/
-/* .home-tags > span[data-tag='python'] { */
-/* 	--color: #471371; */
-/* } */
-/**/
-/* .home-tags > span[data-tag^='docker'] { */
-/* 	--color: #044576; */
-/* } */
-/**/
-/* .home-tags > span[data-tag='bash'] { */
-/* 	--color: #275a11; */
-/* } */
-/**/
-/* .home-tags > span[data-tag='golang'] { */
-/* 	--color: lightblue; */
-/* } */
-/**/
-/* .home-tags > span[data-tag^='aws'] { */
-/* 	--color: #ffb01f; */
-/* } */
-
-/* END tags */
