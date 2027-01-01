@@ -1,11 +1,5 @@
-run:
-	RUST_LOG=info,tower_http=debug cargo run
+run-server:
+    cargo watch -c -x run
 
-# build: ./src/**/*.rs
-# 	cargo build
-
-# run: build
-# 	echo 'run the thing'
-
-# deploy:
-# 	echo 'deploying to <server>'
+local-deploy:
+    docker compose up

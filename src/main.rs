@@ -31,7 +31,7 @@ fn init_tracing() {
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     init_tracing();
 
-    let server_address = "localhost:8080";
+    let server_address = "0.0.0.0:3000";
     let listener = TcpListener::bind(server_address).await?;
 
     let template = html!{

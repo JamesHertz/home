@@ -1,0 +1,18 @@
+{$SERVICE_DOMAIN::8080} {
+
+    # TODO: send the list of files to and env var :)
+    @root_files path /favicon.ico
+    handle @root_files {
+        root * /frontend
+        file_server
+    }
+
+    handle_path /static/* {
+        root /frontend/static
+        file_server
+    }
+
+    handle {
+        reverse_proxy {$SERVICE_BACKEND}
+    }
+}

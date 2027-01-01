@@ -1,0 +1,10 @@
+name: home
+services:
+  reverse-proxy:
+    network_mode: "host"
+    ports: !reset []
+    environment:
+      - SERVICE_BACKEND=localhost:3000
+  home-server:
+    profiles: ["disabled"]
+

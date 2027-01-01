@@ -1,0 +1,16 @@
+name: home
+services:
+  reverse-proxy:
+    image: caddy:2.11.9-alpine
+    ports:
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - ./frontend:/frontend:ro
+      - ./resources/caddy:/etc/caddy:ro
+    environment:
+      - SERVICE_BACKEND=home-server:3000
+
+  home-server:
+    build: .
+
